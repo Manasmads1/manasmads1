@@ -4,9 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "npm run build:lost-at-sea",
     "dev": "vite",
+    "prebuild": "npm run build:lost-at-sea",
     "build": "vite build",
-    "build:dev": "vite build --mode development",
+    "build:lost-at-sea": "npm --prefix integrations/lost-at-sea ci && npm --prefix integrations/lost-at-sea run build",
+    "build:dev": "npm run build:lost-at-sea && vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
