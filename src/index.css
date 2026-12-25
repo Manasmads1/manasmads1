@@ -63,6 +63,7 @@
   }
   h1, h2, h3, h4, h5, h6 { @apply font-heading tracking-tight; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
   ::selection { background: hsl(var(--accent) / 0.18); color: hsl(var(--foreground)); }
   :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 4px; }
 }
@@ -89,7 +90,8 @@
   .project-art-index { position: absolute; right: .85rem; top: .72rem; z-index: 3; border: 1px solid hsl(var(--foreground) / .12); border-radius: 999px; background: hsl(var(--card) / .82); padding: .28rem .48rem; color: hsl(var(--foreground) / .72); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .18em; line-height: 1; backdrop-filter: blur(8px); }
   .project-float-badge { position: absolute; z-index: 2; display: inline-flex; min-height: 2.25rem; min-width: 2.25rem; align-items: center; justify-content: center; gap: .35rem; border: 1px solid hsl(var(--border)); border-radius: .7rem; background: hsl(var(--card) / .92); padding: .5rem; box-shadow: 0 10px 24px -14px hsl(var(--foreground) / .42); backdrop-filter: blur(10px); transition: transform 500ms var(--ease-out-expo), box-shadow 500ms var(--ease-out-expo); }
   .group:hover .project-float-badge { transform: translateY(-4px); box-shadow: 0 16px 28px -16px hsl(var(--accent) / .45); }
-  [data-interactive="true"] { width: 2.25rem; height: 2.25rem; background: hsl(var(--accent) / .08); }
+  .custom-cursor { width: 1.1rem; height: 1.1rem; border: 1px solid #fff; background: #fff; mix-blend-mode: difference; }
+  .custom-cursor[data-interactive="true"] { width: 2.25rem; height: 2.25rem; border-color: hsl(var(--accent)); background: hsl(var(--accent)); }
   .shine-surface { position: relative; isolation: isolate; }
   .shine-surface::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(120deg, transparent 25%, hsl(0 0% 100% / 0.42) 48%, transparent 66%); transform: translateX(-130%); transition: transform 900ms var(--ease-out-expo); }
   .shine-surface:hover::before { transform: translateX(130%); }

@@ -12,9 +12,11 @@ import AchievementsSection from "@/components/AchievementsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const Index = () => (
     <div className="relative min-h-dvh bg-background">
+      <SmoothScroll />
       <LoadingScreen />
       <BackgroundSystem />
       <CustomCursor />

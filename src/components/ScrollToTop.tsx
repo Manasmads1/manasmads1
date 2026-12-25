@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { EASE } from "@/lib/motion";
+import { scrollPageTo } from "@/lib/smooth-scroll";
 
 const ScrollToTop = () => {
   const [show, setShow] = useState(false);
@@ -23,7 +24,7 @@ const ScrollToTop = () => {
           transition={{ duration: 0.35, ease: EASE }}
           whileHover={{ y: -3 }}
           whileTap={{ scale: 0.92 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => scrollPageTo(0)}
           aria-label="Scroll back to top"
           className="fixed bottom-6 right-6 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-soft-lg"
         >

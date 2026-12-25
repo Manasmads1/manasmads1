@@ -8,6 +8,7 @@ import CodeSnippetCard from "@/components/hero/CodeSnippetCard";
 import HeroPortrait from "@/components/hero/HeroPortrait";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { reveal, stagger } from "@/lib/motion";
+import { scrollPageTo } from "@/lib/smooth-scroll";
 
 const roles = [
   "I build things that get noticed.",
@@ -103,9 +104,10 @@ const HeroSection = () => {
 
           <motion.div variants={reveal} className="mt-9 flex flex-wrap items-center gap-3">
             <MagneticButton
-              onClick={() =>
-                document.querySelector("#work")?.scrollIntoView({ behavior: "smooth" })
-              }
+              onClick={() => {
+                const workSection = document.getElementById("work");
+                if (workSection) scrollPageTo(workSection);
+              }}
             >
               View selected work
             </MagneticButton>
@@ -178,7 +180,10 @@ const HeroSection = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.3 }}
-        onClick={() => document.querySelector("#work")?.scrollIntoView({ behavior: "smooth" })}
+        onClick={() => {
+          const workSection = document.getElementById("work");
+          if (workSection) scrollPageTo(workSection);
+        }}
         className="absolute bottom-8 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground transition-colors hover:text-foreground"
       >
         Scroll to explore

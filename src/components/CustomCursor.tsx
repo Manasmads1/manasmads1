@@ -10,6 +10,7 @@ const CustomCursor = () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!canHover || reduced) return;
 
+    document.documentElement.classList.add("has-custom-cursor");
     setEnabled(true);
 
     const move = (event: MouseEvent) => {
@@ -17,6 +18,7 @@ const CustomCursor = () => {
       if (!node) return;
       node.style.left = `${event.clientX}px`;
       node.style.top = `${event.clientY}px`;
+      node.style.opacity = "1";
       node.dataset.interactive = Boolean(
         (event.target as HTMLElement)?.closest("a, button, input, textarea, [role='button']"),
       ).toString();
@@ -36,6 +38,7 @@ const CustomCursor = () => {
       window.removeEventListener("mousemove", move);
       document.documentElement.removeEventListener("mouseleave", leave);
       document.documentElement.removeEventListener("mouseenter", enter);
+      document.documentElement.classList.remove("has-custom-cursor");
     };
   }, []);
 
@@ -45,7 +48,7 @@ const CustomCursor = () => {
     <div
       ref={cursor}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[9999] hidden h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent/70 opacity-0 mix-blend-multiply transition-[width,height,background-color,opacity] duration-150 md:block"
+      className="custom-cursor pointer-events-none fixed left-0 top-0 z-[9999] hidden -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 transition-[width,height,background-color,border-color,opacity] duration-200 md:block"
     />
   );
 };

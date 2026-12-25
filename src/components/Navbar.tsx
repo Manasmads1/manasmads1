@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { EASE } from "@/lib/motion";
+import { scrollPageTo } from "@/lib/smooth-scroll";
 
 const navItems = [
   { label: "About", id: "about" },
@@ -44,7 +45,8 @@ const Navbar = () => {
 
   const go = (id: string) => {
     setMobileOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const section = document.getElementById(id);
+    if (section) scrollPageTo(section);
   };
 
   return (
